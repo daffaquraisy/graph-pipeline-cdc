@@ -1,0 +1,414 @@
+2025-11-08 22:55:52,244 - INFO - [OK] Connected to control database
+2025-11-08 22:55:52,795 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 22:55:52,820 - ERROR - [ERROR] Failed to create table log: null value in column "log_id" of relation "cdc_table_logs" violates not-null constraint
+DETAIL:  Failing row contains (1, null, 1, accounts, processing, t, f, 2025-11-08 22:55:52.807759+07, null, 0, null).
+
+2025-11-08 22:55:52,822 - ERROR - [ERROR] Failed to create table log: null value in column "log_id" of relation "cdc_table_logs" violates not-null constraint
+DETAIL:  Failing row contains (2, null, 3, tickets, processing, t, f, 2025-11-08 22:55:52.821836+07, null, 0, null).
+
+2025-11-08 22:55:52,823 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 22:55:52,825 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 22:55:52,826 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 22:55:52,826 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:55:52,832 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 22:55:52,834 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:55:52,834 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 22:55:52,836 - INFO - [OK] Kafka consumer created
+2025-11-08 22:55:52,836 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 22:55:52,836 - INFO - 
+============================================================
+2025-11-08 22:55:52,836 - INFO - Starting CDC Consumer
+2025-11-08 22:55:52,836 - INFO - ============================================================
+2025-11-08 22:55:52,836 - INFO - Press Ctrl+C to stop
+2025-11-08 22:55:52,836 - INFO - ============================================================
+
+2025-11-08 22:55:52,836 - INFO - [LOG] Started CDC run log (ID: 1)
+2025-11-08 22:55:53,145 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:55:53,149 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:55:53,149 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:55:53,261 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 22:55:53,261 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 22:55:53,261 - INFO - Starting new heartbeat thread
+2025-11-08 22:55:53,261 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 22:55:53,261 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 22:55:53,265 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:55:53,265 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:55:53,369 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 22:55:53,369 - INFO - Received member id kafka-python-2.2.15-c2acc13e-2ee8-4bc4-92d2-ecb59f9917b3 for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 22:55:53,369 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 22:55:53,369 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 22:55:53,369 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 1 (member_id: kafka-python-2.2.15-c2acc13e-2ee8-4bc4-92d2-ecb59f9917b3, protocol: range)>
+2025-11-08 22:55:53,369 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 22:55:53,369 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 22:55:53,369 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 22:55:53,378 - INFO - Resetting offset for partition TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0) to offset 0.
+2025-11-08 22:55:53,379 - INFO - Resetting offset for partition TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0) to offset 0.
+2025-11-08 22:55:53,379 - INFO - Resetting offset for partition TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0) to offset 0.
+2025-11-08 22:55:53,379 - INFO - Resetting offset for partition TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0) to offset 0.
+2025-11-08 22:55:53,393 - INFO - [PROGRESS] Processed 100 messages
+2025-11-08 22:55:54,402 - INFO - Stopping heartbeat thread
+2025-11-08 22:55:54,406 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 22:55:54,406 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 22:55:54,406 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:55:54,409 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:55:54,409 - INFO - 
+[OK] Processed 106 total messages
+2025-11-08 22:55:54,409 - INFO - [OK] Consumer stopped
+2025-11-08 22:57:52,774 - INFO - [OK] Connected to control database
+2025-11-08 22:57:53,378 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 22:57:53,378 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 22:57:53,389 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 22:57:53,392 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 22:57:53,393 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:57:53,396 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 22:57:53,396 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:57:53,396 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 22:57:53,398 - INFO - [OK] Kafka consumer created
+2025-11-08 22:57:53,398 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 22:57:53,398 - INFO - 
+============================================================
+2025-11-08 22:57:53,398 - INFO - Starting CDC Consumer
+2025-11-08 22:57:53,398 - INFO - ============================================================
+2025-11-08 22:57:53,398 - INFO - Press Ctrl+C to stop
+2025-11-08 22:57:53,398 - INFO - ============================================================
+
+2025-11-08 22:57:53,398 - INFO - [LOG] Started CDC run log (ID: 2)
+2025-11-08 22:57:53,402 - INFO - [LOG] Started table log for accounts (ID: 3)
+2025-11-08 22:57:53,403 - INFO - [LOG] Started table log for tickets (ID: 4)
+2025-11-08 22:57:53,404 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:57:53,404 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:57:53,404 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:57:53,507 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 22:57:53,507 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 22:57:53,507 - INFO - Starting new heartbeat thread
+2025-11-08 22:57:53,507 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 22:57:53,507 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 22:57:53,507 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:57:53,507 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:57:53,620 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 22:57:53,620 - INFO - Received member id kafka-python-2.2.15-8aa3b75d-f84a-4b91-aaaf-a52127aad4d3 for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 22:57:53,620 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 22:57:53,620 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 22:57:53,620 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 3 (member_id: kafka-python-2.2.15-8aa3b75d-f84a-4b91-aaaf-a52127aad4d3, protocol: range)>
+2025-11-08 22:57:53,620 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 22:57:53,620 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 22:57:53,625 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 22:57:54,409 - INFO - [LOG] Completed table log for accounts: completed (0 messages)
+2025-11-08 22:57:54,409 - INFO - [LOG] Completed table log for tickets: completed (0 messages)
+2025-11-08 22:57:54,409 - INFO - Stopping heartbeat thread
+2025-11-08 22:57:54,409 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 22:57:54,409 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 22:57:54,409 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:57:54,409 - INFO - Fetch to node 0 failed: Cancelled: <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>
+2025-11-08 22:57:54,409 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:57:54,417 - INFO - 
+[OK] Processed 0 total messages
+2025-11-08 22:57:54,417 - INFO - [OK] Consumer stopped
+2025-11-08 22:58:18,632 - INFO - [OK] Connected to control database
+2025-11-08 22:58:18,989 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 22:58:18,989 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 22:58:18,989 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 22:58:18,989 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 22:58:19,005 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:58:19,011 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 22:58:19,011 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:58:19,011 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 22:58:19,011 - INFO - [OK] Kafka consumer created
+2025-11-08 22:58:19,013 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 22:58:19,013 - INFO - 
+============================================================
+2025-11-08 22:58:19,013 - INFO - Starting CDC Consumer
+2025-11-08 22:58:19,013 - INFO - ============================================================
+2025-11-08 22:58:19,013 - INFO - Press Ctrl+C to stop
+2025-11-08 22:58:19,013 - INFO - ============================================================
+
+2025-11-08 22:58:19,015 - INFO - [LOG] Started CDC run log (ID: 3)
+2025-11-08 22:58:19,017 - INFO - [LOG] Started table log for accounts (ID: 5)
+2025-11-08 22:58:19,018 - INFO - [LOG] Started table log for tickets (ID: 6)
+2025-11-08 22:58:19,020 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:58:19,020 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:58:19,021 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:58:19,123 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 22:58:19,124 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 22:58:19,124 - INFO - Starting new heartbeat thread
+2025-11-08 22:58:19,124 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 22:58:19,124 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 22:58:19,124 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 22:58:19,124 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 22:58:19,230 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 22:58:19,232 - INFO - Received member id kafka-python-2.2.15-fb2606ec-3633-427e-977b-807bd28f131a for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 22:58:19,232 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 22:58:19,232 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 22:58:19,232 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 5 (member_id: kafka-python-2.2.15-fb2606ec-3633-427e-977b-807bd28f131a, protocol: range)>
+2025-11-08 22:58:19,232 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 22:58:19,235 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 22:58:19,235 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 22:58:20,037 - INFO - [LOG] Completed table log for accounts: completed (0 messages)
+2025-11-08 22:58:20,039 - INFO - [LOG] Completed table log for tickets: completed (0 messages)
+2025-11-08 22:58:20,041 - INFO - Stopping heartbeat thread
+2025-11-08 22:58:20,041 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 22:58:20,043 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 22:58:20,043 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:58:20,044 - INFO - Fetch to node 0 failed: Cancelled: <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>
+2025-11-08 22:58:20,044 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 22:58:20,045 - INFO - 
+[OK] Processed 0 total messages
+2025-11-08 22:58:20,045 - INFO - [OK] Consumer stopped
+2025-11-08 23:00:14,039 - INFO - [OK] Connected to control database
+2025-11-08 23:00:14,775 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 23:00:14,778 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 23:00:14,785 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 23:00:14,786 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 23:00:14,789 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:00:14,791 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 23:00:14,791 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:00:14,794 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 23:00:14,794 - INFO - [OK] Kafka consumer created
+2025-11-08 23:00:14,794 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 23:00:14,794 - INFO - 
+============================================================
+2025-11-08 23:00:14,794 - INFO - Starting CDC Consumer
+2025-11-08 23:00:14,794 - INFO - ============================================================
+2025-11-08 23:00:14,794 - INFO - Press Ctrl+C to stop
+2025-11-08 23:00:14,794 - INFO - ============================================================
+
+2025-11-08 23:00:14,802 - INFO - [LOG] Started CDC run log (ID: 4)
+2025-11-08 23:00:14,804 - INFO - [LOG] Started table log for accounts (ID: 7)
+2025-11-08 23:00:14,804 - INFO - [LOG] Started table log for tickets (ID: 8)
+2025-11-08 23:00:14,804 - INFO - [INFO] Waiting for messages...
+2025-11-08 23:00:14,806 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:00:14,806 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:00:14,806 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:00:14,909 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 23:00:14,909 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 23:00:14,909 - INFO - Starting new heartbeat thread
+2025-11-08 23:00:14,909 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 23:00:14,909 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 23:00:14,909 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:00:14,915 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:00:15,027 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:00:15,029 - INFO - Received member id kafka-python-2.2.15-792c6fcb-6456-447a-b3fa-a1eb625bc7ec for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 23:00:15,029 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 23:00:15,029 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:00:15,029 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 7 (member_id: kafka-python-2.2.15-792c6fcb-6456-447a-b3fa-a1eb625bc7ec, protocol: range)>
+2025-11-08 23:00:15,029 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 23:00:15,032 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 23:00:15,032 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 23:03:19,749 - INFO - [HEARTBEAT] Consumer active - 1 messages processed so far
+2025-11-08 23:06:00,078 - INFO - [HEARTBEAT] Consumer active - 2 messages processed so far
+2025-11-08 23:08:13,300 - INFO - 
+[OK] Shutting down consumer...
+2025-11-08 23:08:13,300 - INFO - [LOG] CDC run completed: stopped (0 total messages)
+2025-11-08 23:08:13,300 - INFO - [LOG] Completed table log for accounts: completed (0 messages)
+2025-11-08 23:08:13,300 - INFO - [LOG] Completed table log for tickets: completed (0 messages)
+2025-11-08 23:08:13,300 - INFO - Stopping heartbeat thread
+2025-11-08 23:08:13,300 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 23:08:13,314 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 23:08:13,314 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:08:13,315 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:08:13,316 - INFO - 
+[OK] Processed 2 total messages
+2025-11-08 23:08:13,316 - INFO - [OK] Consumer stopped
+2025-11-08 23:08:15,062 - INFO - [OK] Connected to control database
+2025-11-08 23:08:15,749 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 23:08:15,749 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 23:08:15,766 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 23:08:15,768 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 23:08:15,770 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:08:15,773 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 23:08:15,774 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:08:15,774 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 23:08:15,774 - INFO - [OK] Kafka consumer created
+2025-11-08 23:08:15,774 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 23:08:15,774 - INFO - 
+============================================================
+2025-11-08 23:08:15,774 - INFO - Starting CDC Consumer
+2025-11-08 23:08:15,774 - INFO - ============================================================
+2025-11-08 23:08:15,776 - INFO - Press Ctrl+C to stop
+2025-11-08 23:08:15,776 - INFO - ============================================================
+
+2025-11-08 23:08:15,778 - INFO - [LOG] Started CDC run log (ID: 5)
+2025-11-08 23:08:15,780 - INFO - [LOG] Started table log for accounts (ID: 9)
+2025-11-08 23:08:15,781 - INFO - [LOG] Started table log for tickets (ID: 10)
+2025-11-08 23:08:15,781 - INFO - [INFO] Waiting for messages...
+2025-11-08 23:08:15,783 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:08:15,784 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:08:15,784 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:08:15,899 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 23:08:15,901 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 23:08:15,901 - INFO - Starting new heartbeat thread
+2025-11-08 23:08:15,903 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 23:08:15,903 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 23:08:15,905 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:08:15,905 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:08:16,020 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:08:16,022 - INFO - Received member id kafka-python-2.2.15-2976ac06-980f-4749-9102-99bf9fe12bba for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 23:08:16,022 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 23:08:16,022 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:08:16,023 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 9 (member_id: kafka-python-2.2.15-2976ac06-980f-4749-9102-99bf9fe12bba, protocol: range)>
+2025-11-08 23:08:16,023 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 23:08:16,025 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 23:08:16,025 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 23:08:26,374 - INFO - [DEBUG] Processing message - Topic: postgres-source-v1-profiles.public.accounts, Table: accounts, Operation: None
+2025-11-08 23:08:26,374 - WARNING - [WARN] Unknown operation: None for table accounts
+2025-11-08 23:09:35,541 - INFO - 
+[OK] Shutting down consumer...
+2025-11-08 23:09:35,541 - INFO - [LOG] CDC run completed: stopped (0 total messages)
+2025-11-08 23:09:35,547 - INFO - [LOG] Completed table log for accounts: completed (0 messages)
+2025-11-08 23:09:35,551 - INFO - [LOG] Completed table log for tickets: completed (0 messages)
+2025-11-08 23:09:35,553 - INFO - Stopping heartbeat thread
+2025-11-08 23:09:35,553 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 23:09:35,554 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 23:09:35,556 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:09:35,556 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:09:35,557 - INFO - 
+[OK] Processed 1 total messages
+2025-11-08 23:09:35,557 - INFO - [OK] Consumer stopped
+2025-11-08 23:09:40,260 - INFO - [OK] Connected to control database
+2025-11-08 23:09:41,126 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 23:09:41,130 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 23:09:41,132 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 23:09:41,134 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 23:09:41,137 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:09:41,142 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 23:09:41,143 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:09:41,144 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 23:09:41,144 - INFO - [OK] Kafka consumer created
+2025-11-08 23:09:41,144 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 23:09:41,145 - INFO - 
+============================================================
+2025-11-08 23:09:41,145 - INFO - Starting CDC Consumer
+2025-11-08 23:09:41,145 - INFO - ============================================================
+2025-11-08 23:09:41,145 - INFO - Press Ctrl+C to stop
+2025-11-08 23:09:41,145 - INFO - ============================================================
+
+2025-11-08 23:09:41,148 - INFO - [LOG] Started CDC run log (ID: 6)
+2025-11-08 23:09:41,150 - INFO - [LOG] Started table log for accounts (ID: 11)
+2025-11-08 23:09:41,151 - INFO - [LOG] Started table log for tickets (ID: 12)
+2025-11-08 23:09:41,151 - INFO - [INFO] Waiting for messages...
+2025-11-08 23:09:41,153 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:09:41,154 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:09:41,154 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:09:41,262 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 23:09:41,262 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 23:09:41,263 - INFO - Starting new heartbeat thread
+2025-11-08 23:09:41,265 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 23:09:41,265 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 23:09:41,266 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:09:41,266 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:09:41,370 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:09:41,372 - INFO - Received member id kafka-python-2.2.15-def08abc-7c96-4a2f-8fa9-27862012c3f8 for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 23:09:41,373 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 23:09:41,373 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:09:41,373 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 11 (member_id: kafka-python-2.2.15-def08abc-7c96-4a2f-8fa9-27862012c3f8, protocol: range)>
+2025-11-08 23:09:41,373 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 23:09:41,376 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 23:09:41,376 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 23:09:50,532 - INFO - [DEBUG] Raw message value: {'before': None, 'after': {'account_id': '92f70463-4e74-431f-a567-8a0f7226b204', 'email': 'test.cdc3@example.com', 'hashed_password': '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5NU7X9UPbFoIu', 'full_name': 'CDC Test User 3', 'created_at': '2025-11-08T16:09:50.004528Z'}, 'source': {'version': '2.6.2.Final', 'connector': 'postgresql', 'name': 'postgres-source-v1-profiles', 'ts_ms': 1762618190004, 'snapshot': 'false', 'db': 'profiles_db', 'sequence': '["4872721912","4872723424"]', 'ts_us': 1762618190004771, 'ts_ns': 1762618190004771000, 'schema': 'public', 'table': 'accounts', 'txId': 5861, 'lsn': 4872723424, 'xmin': None}, 'op': 'c', 'ts_ms': 1762618190487, 'ts_us': 1762618190487546, 'ts_ns': 1762618190487546927, 'transaction': None}
+2025-11-08 23:09:50,532 - INFO - [DEBUG] Processing message - Topic: postgres-source-v1-profiles.public.accounts, Table: accounts, Operation: None
+2025-11-08 23:09:50,532 - INFO - [DEBUG] Payload keys: No payload
+2025-11-08 23:09:50,532 - ERROR - [ERROR] Operation is None! Full message structure:
+2025-11-08 23:09:50,532 - ERROR -   message.value: {'before': None, 'after': {'account_id': '92f70463-4e74-431f-a567-8a0f7226b204', 'email': 'test.cdc3@example.com', 'hashed_password': '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5NU7X9UPbFoIu', 'full_name': 'CDC Test User 3', 'created_at': '2025-11-08T16:09:50.004528Z'}, 'source': {'version': '2.6.2.Final', 'connector': 'postgresql', 'name': 'postgres-source-v1-profiles', 'ts_ms': 1762618190004, 'snapshot': 'false', 'db': 'profiles_db', 'sequence': '["4872721912","4872723424"]', 'ts_us': 1762618190004771, 'ts_ns': 1762618190004771000, 'schema': 'public', 'table': 'accounts', 'txId': 5861, 'lsn': 4872723424, 'xmin': None}, 'op': 'c', 'ts_ms': 1762618190487, 'ts_us': 1762618190487546, 'ts_ns': 1762618190487546927, 'transaction': None}
+2025-11-08 23:09:50,532 - ERROR -   payload: {}
+2025-11-08 23:10:44,424 - INFO - 
+[OK] Shutting down consumer...
+2025-11-08 23:10:44,439 - INFO - [LOG] CDC run completed: stopped (0 total messages)
+2025-11-08 23:10:44,441 - INFO - [LOG] Completed table log for accounts: completed (0 messages)
+2025-11-08 23:10:44,441 - INFO - [LOG] Completed table log for tickets: completed (0 messages)
+2025-11-08 23:10:44,443 - INFO - Stopping heartbeat thread
+2025-11-08 23:10:44,443 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 23:10:44,444 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 23:10:44,445 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:10:44,445 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:10:44,445 - INFO - 
+[OK] Processed 1 total messages
+2025-11-08 23:10:44,447 - INFO - [OK] Consumer stopped
+2025-11-08 23:10:46,514 - INFO - [OK] Connected to control database
+2025-11-08 23:10:47,139 - INFO - [OK] Connected to Neo4j: neo4j+s://f2b57d18.databases.neo4j.io
+2025-11-08 23:10:47,147 - INFO - [OK] Loaded 2 CDC-enabled tables
+2025-11-08 23:10:47,151 - INFO - [OK] Loaded CDC field exclusions
+2025-11-08 23:10:47,151 - INFO - [OK] Subscribing to topics: ['postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets']
+2025-11-08 23:10:47,151 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:10:47,159 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <checking_api_versions_recv> [IPv6 ('::1', 9092, 0, 0)]>: Broker version identified as 2.5
+2025-11-08 23:10:47,159 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:10:47,160 - INFO - Updating subscribed topics to: ('postgres-source-v1-support.public.accounts', 'postgres-source-v1-support.public.tickets', 'postgres-source-v1-profiles.public.accounts', 'postgres-source-v1-profiles.public.tickets')
+2025-11-08 23:10:47,160 - INFO - [OK] Kafka consumer created
+2025-11-08 23:10:47,161 - INFO - [OK] Bootstrap servers: localhost:9092
+2025-11-08 23:10:47,161 - INFO - 
+============================================================
+2025-11-08 23:10:47,161 - INFO - Starting CDC Consumer
+2025-11-08 23:10:47,161 - INFO - ============================================================
+2025-11-08 23:10:47,161 - INFO - Press Ctrl+C to stop
+2025-11-08 23:10:47,161 - INFO - ============================================================
+
+2025-11-08 23:10:47,163 - INFO - [LOG] Started CDC run log (ID: 7)
+2025-11-08 23:10:47,163 - INFO - [LOG] Started table log for accounts (ID: 13)
+2025-11-08 23:10:47,167 - INFO - [LOG] Started table log for tickets (ID: 14)
+2025-11-08 23:10:47,167 - INFO - [INFO] Waiting for messages...
+2025-11-08 23:10:47,169 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:10:47,169 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:10:47,169 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:10:47,280 - INFO - Coordinator for group/cdc-neo4j-consumer is BrokerMetadata(nodeId='coordinator-0', host='localhost', port=9092, rack=None)
+2025-11-08 23:10:47,280 - INFO - Discovered coordinator coordinator-0 for group cdc-neo4j-consumer
+2025-11-08 23:10:47,282 - INFO - Starting new heartbeat thread
+2025-11-08 23:10:47,282 - INFO - Revoking previously assigned partitions set() for group cdc-neo4j-consumer
+2025-11-08 23:10:47,282 - INFO - Failed to join group cdc-neo4j-consumer: NodeNotReadyError: coordinator-0
+2025-11-08 23:10:47,284 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-11-08 23:10:47,284 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-11-08 23:10:47,389 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:10:47,392 - INFO - Received member id kafka-python-2.2.15-f2040263-3fa4-4a43-b855-b12424b54e1a for group cdc-neo4j-consumer; will retry join-group
+2025-11-08 23:10:47,392 - INFO - Failed to join group cdc-neo4j-consumer: [Error 79] MemberIdRequiredError
+2025-11-08 23:10:47,392 - INFO - (Re-)joining group cdc-neo4j-consumer
+2025-11-08 23:10:47,396 - INFO - Successfully joined group cdc-neo4j-consumer <Generation 13 (member_id: kafka-python-2.2.15-f2040263-3fa4-4a43-b855-b12424b54e1a, protocol: range)>
+2025-11-08 23:10:47,396 - INFO - Elected group leader -- performing partition assignments using range
+2025-11-08 23:10:47,404 - INFO - Updated partition assignment: [TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0)]
+2025-11-08 23:10:47,406 - INFO - Setting newly assigned partitions {TopicPartition(topic='postgres-source-v1-support.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-support.public.accounts', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.tickets', partition=0), TopicPartition(topic='postgres-source-v1-profiles.public.accounts', partition=0)} for group cdc-neo4j-consumer
+2025-11-08 23:10:56,162 - INFO - [DEBUG] Processing message - Topic: postgres-source-v1-profiles.public.accounts, Table: accounts, Operation: c
+2025-11-08 23:10:56,162 - INFO - [DEBUG] INSERT data: {'account_id': '72787e80-d2ef-4d28-a5d2-df563ec89300', 'email': 'test.cdc4@example.com', 'hashed_password': '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5NU7X9UPbFoIu', 'full_name': 'CDC Test User 4', 'created_at': '2025-11-08T16:10:55.580588Z'}
+2025-11-08 23:10:56,162 - INFO - [DEBUG] Filtered data for accounts: {'account_id': '72787e80-d2ef-4d28-a5d2-df563ec89300', 'email': 'test.cdc4@example.com', 'full_name': 'CDC Test User 4', 'created_at': '2025-11-08T16:10:55.580588Z'}
+2025-11-08 23:10:56,162 - INFO - [DEBUG] Primary key field: account_id, value: 72787e80-d2ef-4d28-a5d2-df563ec89300
+2025-11-08 23:10:56,162 - INFO - [DEBUG] Executing Cypher: 
+        MERGE (n:Account {account_id: '72787e80-d2ef-4d28-a5d2-df563ec89300'})
+        SET n = {account_id: '72787e80-d2ef-4d28-a5d2-df563ec89300', email: 'test.cdc4@example.com', full_name: 'CDC Test User 4', created_at: '2025-11-08T16:10:55.580588Z'}
+        
+2025-11-08 23:10:56,345 - INFO - [OK] Updated Account (account_id='72787e80-d2ef-4d28-a5d2-df563ec89300')
+2025-11-08 23:10:56,345 - INFO - [DEBUG] Neo4j counters - nodes_created: 1, properties_set: 5
+2025-11-08 23:11:53,274 - INFO - [DEBUG] Processing message - Topic: postgres-source-v1-profiles.public.accounts, Table: accounts, Operation: d
+2025-11-08 23:11:53,279 - INFO - [DEBUG] DELETE data: {'account_id': '72787e80-d2ef-4d28-a5d2-df563ec89300', 'email': '', 'hashed_password': '', 'full_name': None, 'created_at': '1970-01-01T00:00:00.000000Z'}
+2025-11-08 23:11:53,445 - INFO - [OK] Deleted Account (account_id='72787e80-d2ef-4d28-a5d2-df563ec89300')
+2025-11-08 23:11:53,445 - INFO - [HEARTBEAT] Consumer active - 2 messages processed so far
+2025-11-08 23:12:20,833 - INFO - [DEBUG] Processing message - Topic: postgres-source-v1-profiles.public.accounts, Table: accounts, Operation: c
+2025-11-08 23:12:20,833 - INFO - [DEBUG] INSERT data: {'account_id': '0f349189-0088-44f3-acf5-b8ab67efd959', 'email': 'test.cdc4@example.com', 'hashed_password': '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5NU7X9UPbFoIu', 'full_name': 'CDC Test User 4', 'created_at': '2025-11-08T16:12:20.599293Z'}
+2025-11-08 23:12:20,833 - INFO - [DEBUG] Filtered data for accounts: {'account_id': '0f349189-0088-44f3-acf5-b8ab67efd959', 'email': 'test.cdc4@example.com', 'full_name': 'CDC Test User 4', 'created_at': '2025-11-08T16:12:20.599293Z'}
+2025-11-08 23:12:20,833 - INFO - [DEBUG] Primary key field: account_id, value: 0f349189-0088-44f3-acf5-b8ab67efd959
+2025-11-08 23:12:20,833 - INFO - [DEBUG] Executing Cypher: 
+        MERGE (n:Account {account_id: '0f349189-0088-44f3-acf5-b8ab67efd959'})
+        SET n = {account_id: '0f349189-0088-44f3-acf5-b8ab67efd959', email: 'test.cdc4@example.com', full_name: 'CDC Test User 4', created_at: '2025-11-08T16:12:20.599293Z'}
+        
+2025-11-08 23:12:20,971 - INFO - [OK] Updated Account (account_id='0f349189-0088-44f3-acf5-b8ab67efd959')
+2025-11-08 23:12:20,971 - INFO - [DEBUG] Neo4j counters - nodes_created: 1, properties_set: 5
+2025-11-08 23:13:32,477 - INFO - [DEBUG] Processing message - Topic: postgres-source-v1-profiles.public.accounts, Table: accounts, Operation: u
+2025-11-08 23:13:32,477 - INFO - [DEBUG] UPDATE data: {'account_id': '0f349189-0088-44f3-acf5-b8ab67efd959', 'email': 'test.cdc4@example.com', 'hashed_password': '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5NU7X9UPbFoIu', 'full_name': 'CDC Test User - UPDATED', 'created_at': '2025-11-08T16:12:20.599293Z'}
+2025-11-08 23:13:32,477 - INFO - [DEBUG] Filtered data for accounts: {'account_id': '0f349189-0088-44f3-acf5-b8ab67efd959', 'email': 'test.cdc4@example.com', 'full_name': 'CDC Test User - UPDATED', 'created_at': '2025-11-08T16:12:20.599293Z'}
+2025-11-08 23:13:32,477 - INFO - [DEBUG] Primary key field: account_id, value: 0f349189-0088-44f3-acf5-b8ab67efd959
+2025-11-08 23:13:32,477 - INFO - [DEBUG] Executing Cypher: 
+        MERGE (n:Account {account_id: '0f349189-0088-44f3-acf5-b8ab67efd959'})
+        SET n = {account_id: '0f349189-0088-44f3-acf5-b8ab67efd959', email: 'test.cdc4@example.com', full_name: 'CDC Test User - UPDATED', created_at: '2025-11-08T16:12:20.599293Z'}
+        
+2025-11-08 23:13:32,828 - INFO - [OK] Updated Account (account_id='0f349189-0088-44f3-acf5-b8ab67efd959')
+2025-11-08 23:13:32,828 - INFO - [DEBUG] Neo4j counters - nodes_created: 0, properties_set: 4
+2025-11-08 23:13:32,828 - INFO - [HEARTBEAT] Consumer active - 4 messages processed so far
+2025-11-08 23:26:28,085 - INFO - 
+[OK] Shutting down consumer...
+2025-11-08 23:26:28,085 - INFO - [LOG] CDC run completed: stopped (4 total messages)
+2025-11-08 23:26:28,085 - INFO - [LOG] Completed table log for accounts: completed (4 messages)
+2025-11-08 23:26:28,085 - INFO - [LOG] Completed table log for tickets: completed (0 messages)
+2025-11-08 23:26:28,094 - INFO - Stopping heartbeat thread
+2025-11-08 23:26:28,095 - INFO - Leaving consumer group (cdc-neo4j-consumer).
+2025-11-08 23:26:28,096 - INFO - LeaveGroup request for group cdc-neo4j-consumer returned successfully
+2025-11-08 23:26:28,096 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:26:28,097 - INFO - Fetch to node 0 failed: Cancelled: <BrokerConnection client_id=kafka-python-2.2.15, node_id=0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>
+2025-11-08 23:26:28,097 - INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=coordinator-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-11-08 23:26:28,097 - INFO - 
+[OK] Processed 4 total messages
+2025-11-08 23:26:28,097 - INFO - [OK] Consumer stopped
